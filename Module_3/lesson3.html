@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Paste inside <head> -->
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <title>Document</title>
+
+    <style>
+        .box{
+            color: greenyellow;
+            background-color: black;
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-4">
+        <h1 class="mb-1">My Playlist Sorter</h1>
+
+        <div class="card mb-4">
+            <div class="card-body">
+            <h3 class="card-title">Song Names</h3>
+            <button onclick="sortA_Z()" class="btn btn-success mr-4">Sort A to Z</button>
+            <button onclick="sortZ_A()" class="btn btn-success">Sort Z to A</button>
+            <div id="nameResult" class="box p-3 mt-3 rounded"></div>
+        </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h3 class="card-title">Play Counts</h3>
+                <button onclick="leastPlayed()" class="btn btn-success mr-4">Least Played Song</button>
+                <button onclick="mostPlayed()" class="btn btn-success">Most Played Song</button>
+                <div id="playResult" class="box p-3 mt-3 rounded"></div>
+            </div>
+            
+    </div>
+    <div class="card mb-4">
+        <div class="card-body">
+            <h3 class="card-title">Play Counts</h3>
+            <button onclick="labelPlays()" class="btn btn-success">Label Plays</button>
+            <div id="labelResult" class="box p-3 mt-3 rounded"></div>
+        </div>
+    
+    </div>
+</div>
+
+
+
+<script>
+    songs = ["Perfect", "Blinding Lights", "APT", "Believer", "Levitating"]
+
+    document.getElementById("nameResult").innerHTML = songs;
+
+    function sortA_Z(){
+        songs.sort()
+        document.getElementById("nameResult").innerHTML = songs;
+    }
+    function sortZ_A() {
+            songs.reverse()
+            document.getElementById("nameResult").innerHTML = songs;
+        }
+
+
+        plays = [514, 31, 10, 62, 39]
+
+        document.getElementById("playResult").innerHTML = plays;
+
+        function leastPlayed(){
+            plays.sort(function(a,b){return a-b;})
+            document.getElementById("playResult").innerHTML = plays;
+
+        }
+
+    function mostPlayed() {
+        plays.sort(function (a, b) { return b - a; })
+        document.getElementById("playResult").innerHTML = plays;
+
+    }
+
+    function labelPlays() {
+        var label = plays.map(function (count)  { return count + " plays "})
+        document.getElementById("labelResult").innerHTML = label;
+    }
+        
+</script>
+</body>
+</html>
