@@ -1,0 +1,65 @@
+\<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            text-align: center;
+            background-color: dodgerblue;
+            color: white;
+            padding: 20px;
+        }
+
+        button {
+            padding: 16px 40px;
+            background-color: white;
+            border: none;
+            border-radius: 35px;
+        }
+
+        div {
+            border: 2px solid black;
+            width: 280px;
+            margin: 8px auto;
+            padding: 16px 10px;
+            border-radius: 16px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>My Favourite Person Profile</h1>
+    <button onClick="showProfile()">Show Profile</button>
+
+    <div>Name: <span id="name"></span></div>
+    <div>Age: <span id="age"></span></div>
+    <div>Favourite color: <span id="favouritecolor"></span></div>
+    <div>Favourite food: <span id="favouritefood"></span></div>
+    <div>Favourite number: <span id="favouritenumber"></span></div>
+    <div>Hobby: <span id="hobby"></span></div>
+
+
+    <script>
+        function showProfile() {
+            let name = "Evangeline"
+            let age = 10;
+            let favouritecolor = "Butter yellow";
+            let favouritefood = "Nuggets";
+            let favouritenumber = 7;
+            let hobby = "Drawing";
+
+
+            document.getElementById("name").innerHTML = name;
+            document.getElementById("age").innerHTML = age;
+            document.getElementById("favouritecolor").innerHTML = favouritecolor;
+            document.getElementById("favouritefood").innerHTML = favouritefood;
+            document.getElementById("favouritenumber").innerHTML = favouritenumber;
+            document.getElementById("hobby").innerHTML = hobby;
+        }
+    </script>
+</body>
+
+</html>
