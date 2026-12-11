@@ -69,9 +69,9 @@
     //delay() - waits ms milliseconds - do not change this
 
     function delay(ms) {
-        return new Promise(function  (resolve)) {
+        return new Promise(function  (resolve) {
             setTimeout(resolve, ms);
-        }
+        });
     }
 
     //Step 1: we are creating a Promise object (new Promise)
@@ -79,5 +79,25 @@
     //Step 3: resolve is a js function passed as a parameter
     //Step 4: SetTimeout is another js function that will delay the execution for ms millisecondsand then execute resolve
     //Step 5: Thus the promise is fulfilled
+
+    // async and await - track the delivery step by step
+    async function startDelivery() {
+        document.getElementById("result").innerHTML = "";
+
+        // setTimeout with a callback function - runs after every 1 second
+        document.getElementById("status").innerHTML = "Order received!";
+        setTimeout(function (){
+            document.getElementById("status").innerHTML = "Kitchen is preparing...";
+        }, 1000);
+
+        // await -- pause for 3 seconds
+        await delay(3000);
+        document.getElementById("status").innerHTML = "Out For Delivery!";
+
+        // await - pause for 2 seconds
+        await delay(2000);
+        document.getElementById("result").innerHTML = "Your order has arrived!";
+        }
+    
 </script>
 </html>
