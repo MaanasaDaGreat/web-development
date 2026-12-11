@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<title>My Delivery tracker</title>
+<style>
+    body{
+        text-align: center;
+        padding: 35px;
+        color: maroon;
+    }
+
+    button{
+        width:250px;
+        height: 60px;
+        border-radius: 35px;
+        border: 2px solid maroon;
+        margin: 10px;
+    }
+
+    div{
+        width:300px;
+        height: 60px;
+        background-color: aliceblue;
+        margin: 25px auto;
+        border-radius: 10px;
+        text-align: left;
+        padding: 15px 8px;
+    }
+
+</style>
+<body>
+    <h1>My Delivery tracker</h1>
+    <button onclick="saveOrder()">Save Order</button>
+    <button onclick="startDelivery()">Start Delivery</button>
+
+    <div>JSON Text: <span id="json-text"></span></div>
+    <div>Loaded Item: <span id="loaded-item"></span></div>
+    <div>Loaded Price: <span id="loaded-price"></span></div>
+    <div>Status: <span id="status"></span></div>
+    <div>Result: <span id="result"></span></div>
+</body>
+
+
+<script>
+
+
+    // JSON - The order stored as a javascript object
+    let order = {
+        item: "Pizza",
+        price: 5,
+        shop: "My Snack Shop"
+    };
+
+    //JSON.stringify() and JSON.parse()
+    function saveOrder() {
+        let jsonText = JSON.stringify(order); //Built-in javascript function that converts js objects into text
+        let loadedOrder = JSON.parse(jsonText);
+
+        document.getElementById("json-text").innerHTML = jsonText;
+        document.getElementById("loaded-item").innerHTML = loadedOrder.item;
+        document.getElementById("loaded-price").innerHTML = "$" + loadedOrder.price;
+    }
+
+
+    //delay() - waits ms milliseconds - do not change this
+
+    function delay(ms) {
+        return new Promise(function  (resolve)) {
+            setTimeout(resolve, ms);
+        }
+    }
+
+    //Step 1: we are creating a Promise object (new Promise)
+    //Step 2: then the Promise constructor will call the executor function (function(resolve))
+    //Step 3: resolve is a js function passed as a parameter
+    //Step 4: SetTimeout is another js function that will delay the execution for ms millisecondsand then execute resolve
+    //Step 5: Thus the promise is fulfilled
+</script>
+</html>

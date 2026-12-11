@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- Paste inside <head> -->
+    
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body>
+  <div class="container py-4">
+    <h1 class="mb-1">My Magic World Lab</h1>
+    <p class="text-muted mb-4">Discover types, switch them, find and swap words, and catch sneaky errors!</p>
+
+    <!--Topic 1: typeof-->
+    <div class="card mb-4">
+        <div class="card-body">
+            <h3 class="card-title">What type is it?</h3>
+            <button class="btn btn-warning mb-3" onclick="checkTypes()">Reveal the types!</button>
+            <div class="box p-3 mb-3 rounded" id="typeResult">Press the button to reveal the secret types!</div>
+        </div>
+        </div>
+        <div class="card mb-4">
+            <div class="card-body">
+                <h3 class="card-title">Switch the type!</h3>
+                <input id="num" class="form-control mb-2" placeholder="Type any number here!">
+                <button class="btn btn-warning mb-3" onclick="toStr()">Turn into text!</button>
+                <button class="btn btn-warning mb-3" onclick="toNum()">Turn into number!</button>
+                <div class="box p-3 mb-3 rounded" id="typeResult">Type a number and press a button!</div>
+            </div>
+</div>
+<div class="card mb-4">
+    <div class="card-body">
+        <h3 class="card-title">Find and swap a word!</h3>
+        <input id="findWord" class="form-control mb-2" placeholder="Type a word to search!">
+        <input id="swapWord" class="form-control mb-2" placeholder="Type a word to swap!">
+        <button class="btn btn-warning mb-3" onclick="toStr()">Search the word!</button>
+        <button class="btn btn-warning mb-3" onclick="toNum()">Swap the word!</button>
+        <div class="box p-3 mb-3 rounded" id="srResult">Sentence: "The way to get started is to quit talking and begin doing."</div>
+    </div>
+</div>
+  </div>
+</body>
+</html>
